@@ -20,10 +20,10 @@ jobs:
       - name: Vale (prose style)
         run: |
           mkdir -p "$HOME/.local/bin"
-          curl -sSL "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" \
+          curl -sSL "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" \
             | tar -xz -C "$HOME/.local/bin" vale
           export PATH="$HOME/.local/bin:$PATH"
           vale sync
           vale --no-exit README.md posts
         env:
-          VALE_VERSION: "3.21.0"
+          VALE_VERSION: "3.29.0"
