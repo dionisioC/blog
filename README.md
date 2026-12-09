@@ -5,7 +5,8 @@ Source of truth for my technical writing. One folder per post under `posts/`, ea
 
 ## Posts
 
-| Post                                                                                                                                                                   | Code    |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| [`posts/2026-08-solid-cohesion-coupling`](posts/2026-08-solid-cohesion-coupling/index.md) — _SOLID Without the Acronym: It's Just Cohesion and Coupling_               | `code/` |
-| [`posts/2026-10-emudhra-weak-ca-keys`](posts/2026-10-emudhra-weak-ca-keys/index.md) — _Eight CA Keys Between 1 and 255: What the eMudhra Incident Means for Your Code_ | `code/` |
+| Post                                                                                                                                                                         | Code    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| [`posts/2026-08-solid-cohesion-coupling`](posts/2026-08-solid-cohesion-coupling/index.md) — _SOLID Without the Acronym: It's Just Cohesion and Coupling_                     | `code/` |
+| [`posts/2026-10-emudhra-weak-ca-keys`](posts/2026-10-emudhra-weak-ca-keys/index.md) — _Eight CA Keys Between 1 and 255: What the eMudhra Incident Means for Your Code_       | `code/` |
+| [`posts/2026-12-neither-new-nor-driven`](posts/2026-12-neither-new-nor-driven/index.md) — _Neither New, Nor Driven: Mapping the AI-Agent Vocabulary Back to XP, TDD and DDD_ | —       |
