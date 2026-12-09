@@ -1,7 +1,7 @@
 plugins {
     kotlin("jvm") version "2.4.21"
     application
-    id("dev.detekt") version "2.0.0-alpha.6"
+    id("dev.detekt") version "2.0.0-alpha.7"
 }
 
 repositories {
