@@ -27,7 +27,7 @@ src/main/kotlin/dev/dionisioc/checkout/
 
 ## Run
 
-Toolchain: Kotlin 2.4.21, JDK 25, Gradle 9.9.3 via the committed wrapper.
+Toolchain: Kotlin 2.5.0, JDK 25, Gradle 9.9.4 via the committed wrapper.
 
 ```bash
 ./gradlew test
