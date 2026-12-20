@@ -13,3 +13,6 @@
 
 # Vale synced style packages
 .vale/styles/
+
+# Claude Code local settings
+**/.claude/settings.local.json
