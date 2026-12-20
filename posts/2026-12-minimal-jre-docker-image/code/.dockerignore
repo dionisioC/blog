@@ -1,0 +1,7 @@
+# Only what the build stage copies: the wrapper, the build scripts and the sources.
+*
+!gradlew
+!gradle/
+!settings.gradle.kts
+!build.gradle.kts
+!src/

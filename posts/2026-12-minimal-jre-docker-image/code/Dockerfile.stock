@@ -1,0 +1,28 @@
+# For the comparison only: the same layered app on a stock image that carries a full runtime.
+# Build: docker build -f Dockerfile.stock --build-arg BASE=<image>@sha256:<digest> -t <tag> .
+ARG BASE
+
+FROM eclipse-temurin:25.0.5.1_2-jdk-noble@sha256:0538ad255ad3893e3598b0b46f0314ae258481d483428c28f0ec3743602ac210 AS jdk
+
+FROM jdk AS build
+WORKDIR /src
+COPY gradlew settings.gradle.kts build.gradle.kts ./
+COPY gradle gradle
+COPY src src
+RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-daemon bootJar
+
+FROM jdk AS layers
+WORKDIR /work
+COPY --from=build /src/build/libs/app.jar application.jar
+RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
+
+FROM ${BASE}
+# Root creates /app, as in Dockerfile: WORKDIR would create it as the base image's user.
+USER 0:0
+WORKDIR /app
+COPY --from=layers /work/extracted/dependencies/ ./
+COPY --from=layers /work/extracted/spring-boot-loader/ ./
+COPY --from=layers /work/extracted/snapshot-dependencies/ ./
+COPY --from=layers /work/extracted/application/ ./
+USER 65532:65532
+ENTRYPOINT ["java", "-jar", "application.jar"]
